@@ -1,6 +1,7 @@
 "use client";
 import { useState, useEffect } from "react";
 import { useSession, signIn, signOut } from "next-auth/react";
+import InstallBanner from "../components/InstallBanner";
 
 const KOFI_URL = "https://ko-fi.com/witchgarden";
 const KOFI_TIERS = "https://ko-fi.com/witchgarden/tiers";
@@ -333,6 +334,7 @@ async function doPendulum() {
 
         {mode === "home" && (
           <>
+           <InstallBanner />
             <HeroBanner tarotUsed={tarotUsed} pendulumUsed={pendulumUsed} isMember={isMember} session={session}/>
             <div style={{ display:"flex", gap:20, flexWrap:"wrap" }}>
               <ServiceCard image="/oracle-tarot.jpg" title="Tarot Reading" cta="Begin Reading" disabled={!canTarot} onClick={() => setMode("tarot")}/>

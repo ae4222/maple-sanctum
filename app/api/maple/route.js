@@ -48,7 +48,7 @@ Respond ONLY in valid JSON, no markdown, no extra text:
 Only include symbols that actually appear in this dream.`;
 
       const dreamMsg = await client.messages.create({
-        model: "claude-sonnet-4-5",
+        model: "claude-sonnet-5-5",
         max_tokens: 2000,
         messages: [{ role: "user", content: dreamPrompt }],
       });
@@ -74,7 +74,7 @@ Symbols found: ${symbols?.map(s => s.symbol).join(", ")}
 Continue naturally — warm, poetic, personal, 2-3 sentences. Like a real conversation, not a formal reading. Follow the seeker's lead.`;
 
       const msg = await client.messages.create({
-        model: "claude-sonnet-4-5",
+        model: "claude-sonnet-5-5",
         max_tokens: 300,
         system: systemContext,
         messages: messages,
@@ -109,7 +109,7 @@ Each dominant_symbol MUST be an object with "name" and "emoji" fields. Never use
 }`;
 
       const insightMsg = await client.messages.create({
-        model: "claude-sonnet-4-5",
+        model: "claude-sonnet-5-5",
         max_tokens: 1000,
         messages: [{ role: "user", content: insightPrompt }],
       });
@@ -126,7 +126,7 @@ Each dominant_symbol MUST be an object with "name" and "emoji" fields. Never use
     }
 
     const msg = await client.messages.create({
-      model: "claude-sonnet-4-5",
+      model: "claude-sonnet-5-5",
       max_tokens: 600,
       messages: [{ role: "user", content: prompt }],
     });
