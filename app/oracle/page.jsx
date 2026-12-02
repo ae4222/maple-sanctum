@@ -334,40 +334,42 @@ async function doPendulum() {
 
         {mode === "home" && (
           <>
-           <InstallBanner />
+            <InstallBanner />
             <HeroBanner tarotUsed={tarotUsed} pendulumUsed={pendulumUsed} isMember={isMember} session={session}/>
+
+            {/* Dream Journal Banner — ย้ายขึ้นมาไว้ก่อน */}
+            <div
+              onClick={() => window.location.href = "/dream"}
+              style={{
+                position:"relative", borderRadius:20, overflow:"hidden",
+                marginBottom:20, minHeight:200, border:"1px solid #c9a84c22",
+                cursor:"pointer",
+              }}
+              onMouseEnter={e => e.currentTarget.style.border="1px solid #c9a84c88"}
+              onMouseLeave={e => e.currentTarget.style.border="1px solid #c9a84c22"}
+            >
+              <img src="/dream-banner.jpg" alt="Dream Journal"
+                style={{ position:"absolute", inset:0, width:"100%", height:"100%", objectFit:"cover" }}
+                onError={e => e.target.style.display="none"}
+              />
+              <div style={{ position:"absolute", inset:0, background:"linear-gradient(to right, rgba(10,5,20,0.5) 30%, rgba(10,5,20,0.1))" }}/>
+              <div style={{ position:"relative", zIndex:2, padding:"40px 48px" }}>
+                <a href="/dream" style={{
+                  display:"inline-flex", alignItems:"center", gap:8,
+                  background:"#c9a84c", color:"#1a0800",
+                  padding:"12px 24px", borderRadius:10,
+                  fontSize:16, fontFamily:font, fontWeight:500,
+                  textDecoration:"none", letterSpacing:1,
+                }}>
+                  🌙 Enter Dream Journal →
+                </a>
+              </div>
+            </div>
+
             <div style={{ display:"flex", gap:20, flexWrap:"wrap" }}>
               <ServiceCard image="/oracle-tarot.jpg" title="Tarot Reading" cta="Begin Reading" disabled={!canTarot} onClick={() => setMode("tarot")}/>
               <ServiceCard image="/oracle-pendulum.jpg" title="Pendulum Oracle" cta="Consult" disabled={!canPendulum} onClick={() => setMode("pendulum")}/>
             </div>
-            {/* Dream Journal Banner */}
-<div
-  onClick={() => window.location.href = "/dream"}
-  style={{
-    position:"relative", borderRadius:20, overflow:"hidden",
-    marginTop:20, minHeight:200, border:"1px solid #c9a84c22",
-    cursor:"pointer",
-  }}
-  onMouseEnter={e => e.currentTarget.style.border="1px solid #c9a84c88"}
-  onMouseLeave={e => e.currentTarget.style.border="1px solid #c9a84c22"}
->
-  <img src="/dream-banner.jpg" alt="Dream Journal"
-    style={{ position:"absolute", inset:0, width:"100%", height:"100%", objectFit:"cover" }}
-    onError={e => e.target.style.display="none"}
-  />
-  <div style={{ position:"absolute", inset:0, background:"linear-gradient(to right, rgba(10,5,20,0.5) 30%, rgba(10,5,20,0.1))" }}/>
-  <div style={{ position:"relative", zIndex:2, padding:"40px 48px" }}>
-    <a href="/dream" style={{
-      display:"inline-flex", alignItems:"center", gap:8,
-      background:"#c9a84c", color:"#1a0800",
-      padding:"12px 24px", borderRadius:10,
-      fontSize:16, fontFamily:font, fontWeight:500,
-      textDecoration:"none", letterSpacing:1,
-    }}>
-      🌙 Enter Dream Journal →
-    </a>
-  </div>
-</div>
 
             {!isMember && <MemberBanner/>}
           </>
